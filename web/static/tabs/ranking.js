@@ -66,12 +66,14 @@ function drawShell(container) {
           <tr>
             ${["artist", "album", "track", "title"].map((col) => sortHeaderHtml(col)).join("")}
             <th>Ranking</th>
+            <th></th>
           </tr>
           <tr class="filter-row">
             <td><input data-col="artist" placeholder="filter…" value="${escHtml(columnFilters.artist || "")}"></td>
             <td><input data-col="album" placeholder="filter…" value="${escHtml(columnFilters.album || "")}"></td>
             <td><input data-col="track" placeholder="filter…" value="${escHtml(columnFilters.track || "")}"></td>
             <td><input data-col="title" placeholder="filter…" value="${escHtml(columnFilters.title || "")}"></td>
+            <td></td>
             <td></td>
           </tr>
         </thead>
@@ -262,6 +264,9 @@ function renderTable(container) {
       <td>${s.track ?? ""}</td>
       <td title="${escHtml(s.title || "")}">${escHtml(s.title || "")}</td>
       <td>${rankButtonsHtml(s.ranking, i)}</td>
+      <td class="row-actions">
+        ${s.link ? `<a class="btn btn-secondary btn-sm" href="${escHtml(s.link)}" target="_blank" rel="noopener">Open ↗</a>` : ""}
+      </td>
     </tr>`).join("");
 
   const pagBar = container.querySelector("#pagination-bar");
