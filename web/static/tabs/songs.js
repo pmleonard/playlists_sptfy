@@ -303,7 +303,7 @@ async function openEditPanel(container, idx) {
             </select>
           </div>
         </div>
-        <fieldset style="margin-top:12px;padding:8px;border:1px solid #ddd;border-radius:4px">
+        <fieldset style="margin-top:12px;padding:8px;border:1px solid var(--border);border-radius:4px">
           <legend style="padding:0 4px">Add to Grouped Songs</legend>
           ${gsOptions}
         </fieldset>
