@@ -23,14 +23,16 @@ body {
 }
 
 header {
-  background: var(--accent);
-  color: #fff;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
   padding: 12px 20px 0;
 }
 
 header h1 {
   font-size: 18px;
   margin-bottom: 10px;
+  color: var(--accent);
 }
 
 nav#tabs {
@@ -41,7 +43,7 @@ nav#tabs {
 }
 
 .tab-group-label {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-dim);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -55,21 +57,21 @@ nav#tabs {
 .tab-divider {
   width: 1px;
   height: 20px;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--border);
   margin: 0 6px;
 }
 
 .tab-btn {
   padding: 8px 14px;
   border: none;
-  background: rgba(0,0,0,0.15);
-  color: #fff;
+  background: transparent;
+  color: var(--text-muted);
   cursor: pointer;
   border-radius: 4px 4px 0 0;
   font-size: 13px;
 }
 
-.tab-btn:hover { background: rgba(0,0,0,0.25); }
+.tab-btn:hover { background: var(--bg-hover); color: var(--text); }
 .tab-btn.active { background: var(--bg); color: var(--text); font-weight: 600; }
 
 main#content {
