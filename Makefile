@@ -1,4 +1,4 @@
-.PHONY: bootstrap bootstrap-force setup-dev validate-config ci-local test run lint precommit
+.PHONY: bootstrap bootstrap-force setup-dev validate-config ci-local test run web lint precommit
 
 # Prefer project-local tooling for make targets when a local virtualenv exists.
 ifneq (,$(wildcard .venv/bin))
@@ -58,6 +58,9 @@ test:
 
 run:
 	python -m playlists_sptfy
+
+web:
+	cd web && DATA_ROOT=$(CURDIR)/data python app.py
 
 lint:
 	ruff check src tests

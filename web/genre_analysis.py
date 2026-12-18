@@ -56,4 +56,4 @@ def classify_genre(song: dict, dominant_by_artist: dict[str, str]) -> str | None
     if len(present) == 1:
         (only,) = present
         return "mismatch" if expected is not None and only != expected else None
-    return "missing" if expected is not None else None
+    return "missing"

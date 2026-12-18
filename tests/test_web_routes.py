@@ -432,3 +432,28 @@ def test_update_group_tags_newly_added_song(client, data_root):
     songs = _read(data_root, "song_lists/songs.json")
     assert songs[0]["tags"] == "grouped"
     assert songs[1]["tags"] == "grouped"
+
+
+def test_genre_review_includes_songs_whose_entire_artist_catalog_is_untagged(client, data_root):
+    # Regression for a bug where an artist with ZERO genre-tagged songs
+    # (so no "dominant genre" can be computed) made every one of their
+    # songs silently disappear from the Genres tab entirely, instead of
+    # showing up under "Missing".
+    _write(
+        data_root,
+        "song_lists/songs.json",
+        [
+            _song("l1", artist="beabadoobee", title="Sunny day", tags="2020s, goat"),
+            _song("l2", artist="beabadoobee", title="Apple Cider", tags="2010s, goat"),
+        ],
+    )
+
+    resp = client.get("/api/genre-review/")
+    assert resp.status_code == 200
+    rows = resp.get_json()
+
+    titles = {r["title"]: r for r in rows}
+    assert titles.keys() == {"Sunny day", "Apple Cider"}
+    for row in titles.values():
+        assert row["category"] == "missing"
+        assert row["proposed_genre"] is None
